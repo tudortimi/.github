@@ -42,6 +42,15 @@ jobs:
             ./config/rulesets/branch-protection.json
             ./config/rulesets/branch-protection-no-bypass.json
 
+      - name: Protect legacy master branch
+        if: matrix.owner == 'svunit'
+        uses: joshjohanning/bulk-github-repo-settings-sync-action@v2.17.1
+        with:
+          github-token: ${{ steps.app-token.outputs.token }}
+          dry-run: ${{ github.event_name == 'pull_request' }}
+          repositories: svunit/svunit
+          rulesets-file: ./config/rulesets/legacy-master-branch-protection.json
+
   build:
     if: always()
     needs: sync-repo-settings
