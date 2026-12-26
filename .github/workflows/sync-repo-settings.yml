@@ -36,6 +36,7 @@ jobs:
           allow-merge-commit: true
           allow-squash-merge: false
           allow-rebase-merge: false
+          allow-update-branch: true
           wiki: false
           rulesets-file: |
             ./config/rulesets/tag-protection.json
